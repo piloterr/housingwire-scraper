@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.housingwire.com/articles/2026-mega-brokerages-ma/")
+	params.Set("query", "https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/housingwire/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

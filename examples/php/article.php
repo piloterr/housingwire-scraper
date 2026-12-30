@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.housingwire.com/articles/2026-mega-brokerages-ma/',
+    'query' => 'https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/housingwire/article?' . $params);

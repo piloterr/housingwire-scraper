@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="HousingWire Scraper API by Piloterr – scrape HousingWire data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=housingwire-scraper"><img src="images/banner.png" alt="HousingWire Scraper API by Piloterr – scrape HousingWire data as JSON" width="100%"></a>
 </p>
 
 # HousingWire Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=housingwire-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr HousingWire Scraper API** lets you extract public data from HousingWire as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **HousingWire Article API** — Read one HousingWire story: headline, byline, timestamps, and paragraphs.
-- **HousingWire Search API** — List HousingWire stories from the front page or a keyword.
+- **HousingWire Article API** — Get the headline, summary, author, dates, section, image and body text of a HousingWire article from its URL, for US housing market monitoring.
+- **HousingWire Search API** — List the stories shown on HousingWire, filtered by keyword if needed, with titles and URLs, to follow mortgage and US real estate news.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [HousingWire Article API](#housingwire-article-api) | `/v2/housingwire/article` | 100 | Read one HousingWire story |
-| [HousingWire Search API](#housingwire-search-api) | `/v2/housingwire/search` | 100 | List HousingWire stories from the front page or a keyword. |
+| [HousingWire Article API](#housingwire-article-api) | `/v2/housingwire/article` | 100 | Get the headline, summary, author, dates, section, image and body text of a HousingWire article from its URL, for US housing market monitoring. |
+| [HousingWire Search API](#housingwire-search-api) | `/v2/housingwire/search` | 100 | List the stories shown on HousingWire, filtered by keyword if needed, with titles and URLs, to follow mortgage and US real estate news. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=housingwire-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## HousingWire Article API
 
-Read one HousingWire story: headline, byline, timestamps, and paragraphs.
+Get the headline, summary, author, dates, section, image and body text of a HousingWire article from its URL, for US housing market monitoring.
 
 `GET | POST https://api.piloterr.com/v2/housingwire/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one HousingWire story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | HousingWire article URL. |
+| `query` | string | ✅ | Full URL of an article on housingwire.com, such as a url value returned by HousingWire Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/housingwire/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.housingwire.com/articles/2026-mega-brokerages-ma/",
+        "query": "https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/",
     },
     timeout=120,
 )
@@ -84,12 +84,17 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type HousingwireArticle = {
   url?: string;
   title?: string;
+  authors?: string[];
+  section?: string;
+  image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
+  description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.housingwire.com/articles/2026-mega-brokerages-ma/",
+  "query": "https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/housingwire/article?${params}`, {
@@ -110,7 +115,7 @@ POST https://api.piloterr.com/v2/housingwire/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.housingwire.com/articles/2026-mega-brokerages-ma/"}
+{"query": "https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/"}
 ```
 </details>
 
@@ -120,13 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.housingwire.com/articles/2026-mega-brokerages-ma/",
-  "title": "Biggest stories of 2026: The mega-brokerage era",
-  "paragraphs": [
-    "Real estate brokerage M&A accelerated in 2026 as Compass acquired Anywhere, Real acquired REMAX, and eXp rebranded as AGNT after buying N…",
-    "Many in the real estate industry will remember 2026 as the year the mega-brokerage became a reality."
+  "url": "https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/",
+  "title": "Would a Cuba invasion impact mortgage rates?",
+  "authors": [
+    "example"
   ],
-  "published_at": "2026-12-04T14:12:00+00:00"
+  "section": "Housing Market",
+  "image_url": "https://www.housingwire.com/wp-content/uploads/2026/12/HousingWire_editorial_p_98f388.png",
+  "paragraphs": [
+    "As we close out a crazy year with many new X variables in the mix, we might add one more just for the hell of it: an invasion of Cuba. Ye…",
+    "So, this might be a big intimidation ploy for a surrender of Cuba before the Dems take over, or he might just pull the trigger and see wh…"
+  ],
+  "updated_at": "2026-12-27T20:35:37+00:00",
+  "description": "The headlines about a possible Cuba invasion add a new variable, but Fed policy still drives most of the 10-year yield and mortgage rates.",
+  "published_at": "2026-12-27T20:35:36+00:00"
 }
 ```
 
@@ -134,14 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `paragraphs` | string[] |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names of the credited authors. |
+| `section` | string | Section the article is filed under, such as Housing Market. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update, ISO 8601. |
+| `description` | string | Short summary published with the article. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## HousingWire Search API
 
-List HousingWire stories from the front page or a keyword.
+List the stories shown on HousingWire, filtered by keyword if needed, with titles and URLs, to follow mortgage and US real estate news.
 
 `GET | POST https://api.piloterr.com/v2/housingwire/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -149,8 +166,8 @@ List HousingWire stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a HousingWire URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword matched against headlines, or a full housingwire.com URL whose article links are listed. Empty means the front page. |
+| `page` | number | — | Page of the list, starting at 1, with 20 results per page. |
 
 ### Python example
 
@@ -163,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/housingwire/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.housingwire.com",
+        "query": "mortgage",
     },
     timeout=120,
 )
@@ -191,7 +208,7 @@ type HousingwireSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.housingwire.com",
+  "query": "mortgage",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/housingwire/search?${params}`, {
@@ -212,7 +229,7 @@ POST https://api.piloterr.com/v2/housingwire/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.housingwire.com"}
+{"query": "mortgage"}
 ```
 </details>
 
@@ -224,8 +241,12 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.housingwire.com/articles/2026-mega-brokerages-ma/",
-      "title": "Biggest stories of 2026: The mega-brokerage era"
+      "url": "https://www.housingwire.com/articles/2026-housing-market-data-lessons-2027/",
+      "title": "5 lessons the 2026 housing market taught us about using housing data"
+    },
+    {
+      "url": "https://www.housingwire.com/articles/2026-10-year-yield/",
+      "title": "The housing market in 2026: A tale of two halves"
     }
   ],
   "pagination": {
@@ -242,10 +263,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories of this page, each with its title and url, plus image_url when the link holds a picture. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page requested, per_page (results returned), total_results, total_pages and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -279,7 +300,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — HousingWire plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — HousingWire plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=housingwire-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -295,11 +316,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/housingwire/article` **100**, `/v2/housingwire/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/housingwire/article` **100**, `/v2/housingwire/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=housingwire-scraper) for plans.
 
 ### What data does the HousingWire API return?
 
-Each endpoint returns structured JSON: **HousingWire Article** — `url`, `title`, `paragraphs`, `published_at`; **HousingWire Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
+Each endpoint returns structured JSON: **HousingWire Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **HousingWire Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate HousingWire results?
 
@@ -338,20 +359,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=housingwire-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=housingwire-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=housingwire-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=housingwire-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>HousingWire is a trademark of its respective owner. This repository is not affiliated with or endorsed by HousingWire. Examples are released under the MIT license.</sub>

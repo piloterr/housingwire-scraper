@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.housingwire.com/articles/2026-mega-brokerages-ma/");
+        String query = "query=" + enc("https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/housingwire/article?" + query))

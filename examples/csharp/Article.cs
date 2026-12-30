@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.housingwire.com/articles/2026-mega-brokerages-ma/");
+    "query=" + Uri.EscapeDataString("https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/housingwire/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

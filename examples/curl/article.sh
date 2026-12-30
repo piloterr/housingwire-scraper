@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/housingwire/article" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.housingwire.com/articles/2026-mega-brokerages-ma/
+  --data-urlencode query=https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.housingwire.com/articles/2026-mega-brokerages-ma/",
+  "query": "https://www.housingwire.com/articles/cuba-invasion-mortgage-rates/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/housingwire/article?${params}`, {
